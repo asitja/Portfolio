@@ -31,7 +31,7 @@
       ]
     },
     stageL1: {
-      kicker: "STAGE · LICENCE 1",
+      kicker: "STAGE · LICENCE 1 · SERRE DE BIOLOGIE VÉGÉTALE",
       title: "Médiation scientifique en milieu naturel",
       subtitle: "Parcours-jeu autour des arbres · secteur d’Orsay",
       paragraphs: [
@@ -97,6 +97,18 @@
         { file: "carte1.jpg", caption: "Stand Math en Scène et Compagnie" },
         { file: "carte2.jpg", caption: "Stand Math en Scène et Compagnie" }
       ]
+    },
+    stageAnimato : {
+      kicker: "STAGE · ING 3 · AN’IMATO",
+      title: "Amélioration d’un site e-commerce",
+      subtitle: "optimisation · interface · navigation · maintenance technique",
+      paragraphs: [
+      "Lors de mon stage chez An’imato Illustrations, j’ai participé à l’amélioration d’un site e-commerce, avec pour objectif de rendre son utilisation plus intuitive et agréable pour les visiteurs.",
+      "Le travail a notamment porté sur l’ergonomie de l’interface et la navigation, afin de faciliter l’accès aux différentes rubriques et aux produits. J’ai également abordé les aspects liés à la maintenance technique du site et à son bon fonctionnement.",
+      "Cette expérience m’a permis de découvrir les enjeux liés à l’évolution d’un site e-commerce existant, en conciliant les besoins des utilisateurs, la présentation des contenus et les contraintes techniques."
+      ],
+      images: [],
+      siteUrl: "https://animatoillustrations.fr"
     }
   };
 
@@ -272,14 +284,14 @@
 
     const gallery = $("#modal-gallery");
     gallery.replaceChildren();
-    gallery.hidden = experience.images.length === 0;
-    activeImages = experience.images.map(image => ({
+    gallery.hidden = !experience.images || experience.images.length === 0;
+    activeImages = (experience.images || []).map(image => ({
       src: PATHS.images + image.file,
       caption: image.caption,
       file: image.file
     }));
 
-    experience.images.forEach((image, index) => {
+    (experience.images || []).forEach((image, index) => {
       const figureButton = document.createElement("button");
       figureButton.type = "button";
       figureButton.className = "gallery-item";
@@ -309,12 +321,24 @@
 
     const actions = $("#modal-document-actions");
     actions.replaceChildren();
-    const reportLink = document.createElement("button");
-    reportLink.type = "button";
-    reportLink.className = "document-button";
-    reportLink.textContent = `▤ ${experience.reportLabel}`;
-    reportLink.addEventListener("click", () => openPdf(experience.reportLabel, PATHS.reports + experience.report));
-    actions.appendChild(reportLink);
+    if (experience.report) {
+      const reportLink = document.createElement("button");
+      reportLink.type = "button";
+      reportLink.className = "document-button";
+      reportLink.textContent = `▤ ${experience.reportLabel}`;
+      reportLink.addEventListener("click", () => openPdf(experience.reportLabel, PATHS.reports + experience.report));
+      actions.appendChild(reportLink);
+    }
+
+    if (experience.siteUrl) {
+      const siteLink = document.createElement("a");
+      siteLink.className = "document-button";
+      siteLink.href = experience.siteUrl;
+      siteLink.target = "_blank";
+      siteLink.rel = "noopener noreferrer";
+      siteLink.textContent = "↗ Voir le site An’Imato";
+      actions.appendChild(siteLink);
+    }
 
     if (experience.videoUrl) {
       const videoLink = document.createElement("a");
